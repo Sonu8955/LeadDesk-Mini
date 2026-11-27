@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import axios from "axios";
 import "./App.css";
@@ -6,6 +7,7 @@ function App() {
   const [form, setForm] = useState({
     name: "",
     email: "",
+    phone: "",
     budget: "",
     message: "",
   });
@@ -22,15 +24,16 @@ function App() {
 
     try {
       await axios.post(
-  "https://leaddesk-mini-6ufe.onrender.com/api/leads",
-  form
-);
+        "https://leaddesk-mini-6ufe.onrender.com/api/leads",
+        form
+      );
 
       alert("🎉 Lead Submitted Successfully!");
 
       setForm({
         name: "",
         email: "",
+        phone: "",
         budget: "",
         message: "",
       });
@@ -97,6 +100,15 @@ function App() {
             />
 
             <input
+              type="tel"
+              name="phone"
+              placeholder="Phone Number"
+              value={form.phone}
+              onChange={handleChange}
+              required
+            />
+
+            <input
               type="text"
               name="budget"
               placeholder="Budget"
@@ -121,18 +133,22 @@ function App() {
       </section>
 
       <footer>
-  © 2026 LeadDesk Mini • Built by <b>Sonu Kumari</b>
-  <br />
+        © 2026 LeadDesk Mini • Built by <b>Sonu Kumari</b>
+        <br />
 
-  <a
-    href="https://digitalheroesco.com"
-    target="_blank"
-    rel="noreferrer"
-    style={{ color: "#fff", textDecoration: "none", fontWeight: "bold" }}
-  >
-    Built for Digital Heroes Training Task
-  </a>
-</footer>
+        <a
+          href="https://digitalheroesco.com"
+          target="_blank"
+          rel="noreferrer"
+          style={{
+            color: "#fff",
+            textDecoration: "none",
+            fontWeight: "bold",
+          }}
+        >
+          Built for Digital Heroes Training Task
+        </a>
+      </footer>
     </div>
   );
 }

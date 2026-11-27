@@ -16,6 +16,12 @@ const leadSchema = new mongoose.Schema(
       lowercase: true,
     },
 
+    phone: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+
     budget: {
       type: String,
       required: true,

@@ -1,19 +1,16 @@
 
-
 const express = require("express");
 const Lead = require("../models/Lead");
 const authMiddleware = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
-// ==================================
 // PUBLIC ROUTE: Create New Lead
-// ==================================
 router.post("/", async (req, res) => {
   try {
-    const { name, email, budget, message } = req.body;
+    const { name, email, phone, budget, message } = req.body;
 
-    if (!name || !email || !budget || !message) {
+    if (!name || !email || !phone || !budget || !message) {
       return res.status(400).json({
         message: "Please fill all required fields.",
       });
@@ -22,6 +19,7 @@ router.post("/", async (req, res) => {
     const lead = new Lead({
       name,
       email,
+      phone,
       budget,
       message,
       status: "New",
@@ -43,9 +41,7 @@ router.post("/", async (req, res) => {
   }
 });
 
-// ==================================
 // PROTECTED ROUTE: Get All Leads
-// ==================================
 router.get("/", authMiddleware, async (req, res) => {
   try {
     const leads = await Lead.find().sort({ createdAt: -1 });
@@ -61,10 +57,7 @@ router.get("/", authMiddleware, async (req, res) => {
   }
 });
 
-// ==================================
 // PROTECTED ROUTE: Update Lead Status
-// ==================================
-
 router.put("/:id", authMiddleware, async (req, res) => {
   try {
     const { status } = req.body;
@@ -118,10 +111,7 @@ router.put("/:id", authMiddleware, async (req, res) => {
   }
 });
 
-
-// ==================================
 // PROTECTED ROUTE: Delete Lead
-// ==================================
 router.delete("/:id", authMiddleware, async (req, res) => {
   try {
     const deletedLead = await Lead.findByIdAndDelete(req.params.id);
