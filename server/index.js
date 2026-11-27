@@ -1,8 +1,6 @@
 
 const dns = require("node:dns");
-
-// DNS configuration
-dns.setServers(["10.133.243.105"]);
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 require("dotenv").config();
 
