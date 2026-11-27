@@ -1,14 +1,60 @@
+
 const mongoose = require("mongoose");
 
-const leadSchema = new mongoose.Schema({
-  name: String,
-  email: String,
-  budget: String,
-  message: String,
-  status: {
-    type: String,
-    default: "New"
+const leadSchema = new mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+
+    email: {
+      type: String,
+      required: true,
+      trim: true,
+      lowercase: true,
+    },
+
+    budget: {
+      type: String,
+      required: true,
+    },
+
+    message: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+
+    status: {
+      type: String,
+      enum: ["New", "Contacted", "Closed"],
+      default: "New",
+    },
+
+    activities: [
+      {
+        action: {
+          type: String,
+          required: true,
+        },
+
+        description: {
+          type: String,
+          required: true,
+        },
+
+        createdAt: {
+          type: Date,
+          default: Date.now,
+        },
+      },
+    ],
+  },
+  {
+    timestamps: true,
   }
-});
+);
 
 module.exports = mongoose.model("Lead", leadSchema);
