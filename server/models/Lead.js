@@ -39,6 +39,12 @@ const leadSchema = new mongoose.Schema(
       default: "New",
     },
 
+    // NEW FEATURE: Follow-up Date
+    followUpDate: {
+      type: Date,
+      default: null,
+    },
+
     activities: [
       {
         action: {

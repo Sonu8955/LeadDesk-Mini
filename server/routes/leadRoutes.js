@@ -31,7 +31,6 @@ router.post("/", async (req, res) => {
       message: "Lead Added Successfully",
       lead,
     });
-
   } catch (error) {
     console.error("Create Lead Error:", error.message);
 
@@ -47,7 +46,6 @@ router.get("/", authMiddleware, async (req, res) => {
     const leads = await Lead.find().sort({ createdAt: -1 });
 
     return res.status(200).json(leads);
-
   } catch (error) {
     console.error("Fetch Leads Error:", error.message);
 
@@ -101,12 +99,66 @@ router.put("/:id", authMiddleware, async (req, res) => {
       message: "Lead status updated successfully.",
       lead,
     });
-
   } catch (error) {
     console.error("Update Lead Error:", error.message);
 
     return res.status(500).json({
       message: "Unable to update lead.",
+    });
+  }
+});
+
+// NEW FEATURE: Schedule / Update Follow-up Date
+router.patch("/:id/follow-up", authMiddleware, async (req, res) => {
+  try {
+    const { followUpDate } = req.body;
+
+    const lead = await Lead.findById(req.params.id);
+
+    if (!lead) {
+      return res.status(404).json({
+        message: "Lead not found.",
+      });
+    }
+
+    // Clear follow-up date
+    if (followUpDate === null || followUpDate === "") {
+      lead.followUpDate = null;
+
+      lead.activities.push({
+        action: "Follow-up Removed",
+        description: "Follow-up date was removed.",
+        createdAt: new Date(),
+      });
+    } else {
+      const parsedDate = new Date(followUpDate);
+
+      if (Number.isNaN(parsedDate.getTime())) {
+        return res.status(400).json({
+          message: "Invalid follow-up date.",
+        });
+      }
+
+      lead.followUpDate = parsedDate;
+
+      lead.activities.push({
+        action: "Follow-up Scheduled",
+        description: `Follow-up scheduled for ${parsedDate.toLocaleDateString("en-IN")}.`,
+        createdAt: new Date(),
+      });
+    }
+
+    await lead.save();
+
+    return res.status(200).json({
+      message: "Follow-up date updated successfully.",
+      lead,
+    });
+  } catch (error) {
+    console.error("Follow-up Error:", error.message);
+
+    return res.status(500).json({
+      message: "Unable to update follow-up date.",
     });
   }
 });
@@ -125,7 +177,6 @@ router.delete("/:id", authMiddleware, async (req, res) => {
     return res.status(200).json({
       message: "Lead Deleted Successfully",
     });
-
   } catch (error) {
     console.error("Delete Lead Error:", error.message);
 
